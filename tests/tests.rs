@@ -168,6 +168,8 @@ fn compile(
             // deprecated warnings should not be errors as it's intended
             command.arg("-Wno-deprecated-declarations");
 
+            command.arg("-Wno-non-c-typedef-for-linkage");
+
             if let Language::Cxx = language {
                 // enum class is a c++11 extension which makes g++ on macos 10.14 error out
                 // inline variables are are a c++17 extension
